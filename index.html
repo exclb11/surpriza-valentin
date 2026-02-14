@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surpriză de Sfântul Valentin</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to top, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* Stele căzătoare */
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: fall 2s linear infinite;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(-10px) translateX(0);}
+    100% {transform: translateY(110vh) translateX(50px);}
+  }
+
+  /* Inimioare plutitoare */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    clip-path: polygon(50% 0%, 61% 10%, 70% 25%, 50% 100%, 30% 25%, 39% 10%);
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+  }
+
+  /* Emoji-uri decorative */
+  .emoji {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.6;
+    animation: floatEmoji linear infinite;
+  }
+
+  @keyframes floatEmoji {
+    0% {transform: translateY(100vh) rotate(0deg);}
+    100% {transform: translateY(-10vh) rotate(360deg);}
+  }
+
+  .game-container {
+    z-index: 10;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .game-container h1 {
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+  }
+
+  .btn:hover {
+    transform: scale(1.1);
+  }
+
+  .btn-da {
+    background-color: #ff4b5c;
+    color: white;
+  }
+
+  .btn-nu {
+    background-color: #fff;
+    color: #ff4b5c;
+    position: absolute;
+  }
+
+/* Plic mai mare */
+.envelope {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 500px; /* mai mare decât înainte */
+    height: 400px; /* mai înalt decât înainte */
+    background: #fff0f5;
+    border: 2px solid #ff4b5c;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    z-index: 20;
+    transition: transform 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+}
+
+  .envelope.open {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .envelope img {
+    width: 95%; /* ocupă aproape tot plicul */
+    max-height: 180px; /* să nu depășească plicul */
+    object-fit: cover; /* să nu se întindă imaginea */
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.envelope p {
+    font-size: 1.1em; /* puțin mai mare */
+    color: #ff4b5c;
+    line-height: 1.5em;
+}
+
+  /* Mobil */
+ @media (max-width: 500px) {
+    .envelope {
+        width: 90%; /* aproape tot ecranul */
+        height: auto; /* să se ajusteze la conținut */
+        padding: 15px;
+    }
+    .envelope img {
+        max-height: 200px;
+        width: 100%;
+    }
+    .envelope p {
+        font-size: 1em;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="game-container">
+  <h1>Vrei să fii surprinsă de Sfântul Valentin?</h1>
+  <button class="btn btn-da" onclick="openEnvelope()">Da ❤️</button>
+  <button class="btn btn-nu" id="btnNu">Nu 😢</button>
+</div>
+
+<div class="envelope" id="envelope">
+  <img src="noi_doi.jpg" alt="Noi doi">
+  <p>Te iubesc din tot sufletul Bianca. Te felicit cu Sfântul Valentin. Ești dragostea vieții mele, ești cea mai frumoasă femeie pe care am cunoscut-o vreodată. Ești un univers pentru mine. Să știi că te iubesc mereu, cu dor, Dorin iubitul tău.❤️❤️❤️❤️</p>
+</div>
+
+<script>
+  // Stele
+  for(let i=0;i<50;i++){
+    let star = document.createElement('div');
+    star.classList.add('star');
+    star.style.top = Math.random()*100 + 'vh';
+    star.style.left = Math.random()*100 + 'vw';
+    star.style.animationDuration = (2 + Math.random()*3) + 's';
+    star.style.opacity = Math.random();
+    document.body.appendChild(star);
+  }
+
+  // Inimioare plutitoare
+  for(let i=0;i<20;i++){
+    let heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random()*4) + 's';
+    heart.style.width = 15 + Math.random()*15 + 'px';
+    heart.style.height = heart.style.width;
+    document.body.appendChild(heart);
+  }
+
+  // Emoji-uri decorative
+  const emojis = ["🌹","💖","🐻","💐","💘","🌸"];
+  for(let i=0;i<25;i++){
+    let emoji = document.createElement('div');
+    emoji.classList.add('emoji');
+    emoji.style.left = Math.random()*100 + 'vw';
+    emoji.style.fontSize = (20 + Math.random()*20) + 'px';
+    emoji.style.animationDuration = (5 + Math.random()*5) + 's';
+    emoji.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(emoji);
+  }
+
+  // Deschide plic
+  function openEnvelope() {
+    document.getElementById('envelope').classList.add('open');
+  }
+
+  // Butonul Nu care fuge doar la click
+  const btnNu = document.getElementById('btnNu');
+  btnNu.style.left = '60%';
+  btnNu.style.top = '50%';
+
+  btnNu.addEventListener('click', () => {
+    const x = Math.random() * (window.innerWidth - btnNu.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btnNu.offsetHeight);
+    btnNu.style.left = x + 'px';
+    btnNu.style.top = y + 'px';
+  });
+</script>
+
+</body>
+</html>
